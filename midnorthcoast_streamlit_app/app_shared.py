@@ -8,6 +8,7 @@ from urllib.parse import quote
 import numpy as np
 import pandas as pd
 import streamlit as st
+from sklearn.base import BaseEstimator, TransformerMixin
 
 from styles import inject_css
 
@@ -28,6 +29,36 @@ AMENITY_FLAGS = [
 ]
 TRUE_VALUES = ["t", "true", "1", "yes"]
 
+
+
+class DomainFeatureEngineer(BaseEstimator, TransformerMixin):
+    """Same transformer as in train_model.py. It must exist here so joblib can load the model."""
+
+    def fit(self, X, y=None):
+        return self
+
+    def transform(self, X):
+        df = X.copy()
+        acc = pd.to_numeric(df.get("accommodates", 1.0), errors="coerce").fillna(1.0).clip(lower=1.0)
+        price = pd.to_numeric(df.get("price_num", 300.0), errors="coerce").fillna(300.0).clip(lower=0.0)
+        min_n = pd.to_numeric(df.get("minimum_nights", 2.0), errors="coerce").fillna(2.0).clip(lower=1.0)
+        max_n = pd.to_numeric(df.get("maximum_nights", 365.0), errors="coerce").fillna(365.0)
+        max_n = np.maximum(max_n, min_n)
+        flag_sum = np.zeros(len(df), dtype=float)
+        for fc in ["has_wifi", "has_ac", "has_pool", "has_kitchen", "has_parking"]:
+            if fc in df.columns:
+                flag_sum += pd.to_numeric(df[fc], errors="coerce").fillna(0.0).to_numpy()
+        df["price_per_guest"] = price / acc
+        df["amenity_flag_sum"] = flag_sum
+        df["stay_flexibility_ratio"] = np.log1p(max_n / min_n)
+        return df
+
+
+_MODEL_ERROR = {"msg": None}
+
+
+def model_error():
+    return _MODEL_ERROR["msg"]
 
 # ---------------------------------------------------------------- data
 @st.cache_data(show_spinner="Loading market data...")
@@ -106,11 +137,17 @@ def load_dataset() -> pd.DataFrame:
 def load_model_bundle():
     path = next((p for p in MODEL_CANDIDATES if p.exists()), None)
     if path is None:
+        _MODEL_ERROR["msg"] = "model.joblib was not found in the app folder."
         return None
     try:
+        import sys
         import joblib
+        main = sys.modules.get("__main__")
+        if main is not None and not hasattr(main, "DomainFeatureEngineer"):
+            setattr(main, "DomainFeatureEngineer", DomainFeatureEngineer)
         return joblib.load(path)
-    except Exception:
+    except Exception as e:
+        _MODEL_ERROR["msg"] = f"{type(e).__name__}: {e}"
         return None
 
 
@@ -211,7 +248,7 @@ def _login_background_css() -> str:
 def _render_login() -> None:
     st.markdown(f"<style>{_login_background_css()}</style>", unsafe_allow_html=True)
     st.markdown(
-        """<div class="login-title"><p>Mid North Coast · AUS</p>
+        """<div class="login-title"><p>Mid North Coast · NSW</p>
         <h1>Stay Smart. Price Right.</h1></div>""",
         unsafe_allow_html=True,
     )
@@ -308,3 +345,49 @@ def predict_prices(inputs: pd.DataFrame) -> tuple[pd.Series, str]:
     sup = np.where(X["host_is_superhost"].astype(str).str.lower().isin(TRUE_VALUES), 1.05, 1.0)
     pred = base * room_mult * cap_adj * amen_adj * sup
     return pd.Series(pred.values, index=inputs.index), "Market-calibrated estimate"
+
+
+# ---------------------------------------------------------------- availability models
+@st.cache_data(show_spinner=False)
+def load_raw_dataset():
+    """The training CSV with its original column names (price_num, baths_num, ...)."""
+    paths = [p for p in DATA_CANDIDATES if p.exists()] + list(ROOT.glob("**/*.csv"))
+    for p in paths:
+        try:
+            cand = pd.read_csv(p, low_memory=False)
+        except Exception:
+            continue
+        if "avail_days_365" in cand.columns or "price_num" in cand.columns:
+            return cand
+    return None
+
+
+def model_defaults(suburb: str) -> dict:
+    """Typical values (suburb median, else overall median) for model inputs not on the form."""
+    raw, bundle = load_raw_dataset(), load_model_bundle()
+    cols = [c for c in bundle["num_features"] if c in raw.columns]
+    nums = raw[cols].apply(pd.to_numeric, errors="coerce")
+    overall = nums.median()
+    local = nums[raw["neighbourhood_cleansed"] == suburb].median()
+    return local.fillna(overall).fillna(0).to_dict()
+
+
+def predict_availability(inputs: pd.DataFrame) -> pd.DataFrame:
+    """Run both saved models. Missing model columns are filled with dataset typical values."""
+    bundle, raw = load_model_bundle(), load_raw_dataset()
+    X = inputs.copy().reset_index(drop=True)
+    feats = bundle["feature_columns"]
+    for c in feats:
+        if c not in X.columns:
+            if raw is not None and c in raw.columns:
+                X[c] = raw[c].mode().iloc[0] if c in bundle["cat_features"] else pd.to_numeric(raw[c], errors="coerce").median()
+            else:
+                X[c] = np.nan
+    X = X[feats]
+    prob = bundle["clf_model"].predict_proba(X)[:, 1]
+    days = np.clip(bundle["reg_model"].predict(X), 0, 365)
+    return pd.DataFrame({
+        "prob_high_availability": np.round(prob, 4),
+        "predicted_available_days": np.round(days, 1),
+        "high_availability_flag": (prob >= bundle["threshold"]).astype(int),
+    })
