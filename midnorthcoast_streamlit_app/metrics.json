@@ -1,0 +1,485 @@
+{
+  "region": "Mid North Coast, NSW, Australia",
+  "source_file": "sample_data.csv",
+  "evaluation_split": "held-out test set (80/20 stratified split, seed=42)",
+  "dataset_rows": 600,
+  "train_rows": 480,
+  "test_rows": 120,
+  "positive_rate_test": 0.9083,
+  "target_std_test": 70.68,
+  "target_clf": "high_avail_90",
+  "target_reg": "avail_days_365",
+  "threshold": 0.3,
+  "best_clf_params": {
+    "n_estimators": 250,
+    "max_depth": 10,
+    "min_samples_leaf": 5
+  },
+  "best_reg_params": {
+    "n_estimators": 250,
+    "max_depth": 6,
+    "min_samples_leaf": 3
+  },
+  "classification": {
+    "model": {
+      "accuracy": 0.9083,
+      "precision": 0.9083,
+      "recall": 1.0,
+      "f1": 0.952,
+      "roc_auc": 0.7423,
+      "pr_auc": 0.9654,
+      "confusion_matrix": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          109
+        ]
+      ]
+    },
+    "baseline_majority": {
+      "accuracy": 0.9083,
+      "precision": 0.9083,
+      "recall": 1.0,
+      "f1": 0.952,
+      "roc_auc": 0.5,
+      "pr_auc": 0.9083
+    }
+  },
+  "regression": {
+    "model": {
+      "r2": 0.1038,
+      "mae": 52.39,
+      "rmse": 66.91
+    },
+    "baseline_mean": {
+      "r2": 0.0,
+      "mae": 56.3,
+      "rmse": 70.81
+    }
+  },
+  "actual_vs_predicted_sample": [
+    {
+      "actual": 227.0,
+      "predicted": 193.6
+    },
+    {
+      "actual": 147.0,
+      "predicted": 208.6
+    },
+    {
+      "actual": 342.0,
+      "predicted": 245.6
+    },
+    {
+      "actual": 247.0,
+      "predicted": 227.3
+    },
+    {
+      "actual": 112.0,
+      "predicted": 206.2
+    },
+    {
+      "actual": 90.0,
+      "predicted": 206.9
+    },
+    {
+      "actual": 287.0,
+      "predicted": 207.1
+    },
+    {
+      "actual": 68.0,
+      "predicted": 220.8
+    },
+    {
+      "actual": 260.0,
+      "predicted": 176.4
+    },
+    {
+      "actual": 140.0,
+      "predicted": 205.1
+    },
+    {
+      "actual": 200.0,
+      "predicted": 175.2
+    },
+    {
+      "actual": 345.0,
+      "predicted": 277.2
+    },
+    {
+      "actual": 185.0,
+      "predicted": 189.7
+    },
+    {
+      "actual": 304.0,
+      "predicted": 248.1
+    },
+    {
+      "actual": 217.0,
+      "predicted": 206.4
+    },
+    {
+      "actual": 203.0,
+      "predicted": 198.1
+    },
+    {
+      "actual": 277.0,
+      "predicted": 229.4
+    },
+    {
+      "actual": 264.0,
+      "predicted": 242.2
+    },
+    {
+      "actual": 261.0,
+      "predicted": 217.1
+    },
+    {
+      "actual": 291.0,
+      "predicted": 256.6
+    },
+    {
+      "actual": 138.0,
+      "predicted": 209.5
+    },
+    {
+      "actual": 197.0,
+      "predicted": 208.7
+    },
+    {
+      "actual": 197.0,
+      "predicted": 191.6
+    },
+    {
+      "actual": 199.0,
+      "predicted": 212.0
+    },
+    {
+      "actual": 329.0,
+      "predicted": 236.2
+    },
+    {
+      "actual": 242.0,
+      "predicted": 207.4
+    },
+    {
+      "actual": 67.0,
+      "predicted": 208.6
+    },
+    {
+      "actual": 315.0,
+      "predicted": 202.1
+    },
+    {
+      "actual": 198.0,
+      "predicted": 197.1
+    },
+    {
+      "actual": 211.0,
+      "predicted": 209.0
+    },
+    {
+      "actual": 57.0,
+      "predicted": 220.2
+    },
+    {
+      "actual": 216.0,
+      "predicted": 241.3
+    },
+    {
+      "actual": 181.0,
+      "predicted": 205.6
+    },
+    {
+      "actual": 308.0,
+      "predicted": 260.2
+    },
+    {
+      "actual": 220.0,
+      "predicted": 266.5
+    },
+    {
+      "actual": 277.0,
+      "predicted": 256.5
+    },
+    {
+      "actual": 172.0,
+      "predicted": 241.3
+    },
+    {
+      "actual": 289.0,
+      "predicted": 203.4
+    },
+    {
+      "actual": 144.0,
+      "predicted": 208.5
+    },
+    {
+      "actual": 217.0,
+      "predicted": 196.1
+    },
+    {
+      "actual": 365.0,
+      "predicted": 245.9
+    },
+    {
+      "actual": 332.0,
+      "predicted": 241.6
+    },
+    {
+      "actual": 135.0,
+      "predicted": 199.0
+    },
+    {
+      "actual": 181.0,
+      "predicted": 210.6
+    },
+    {
+      "actual": 163.0,
+      "predicted": 209.1
+    },
+    {
+      "actual": 261.0,
+      "predicted": 248.5
+    },
+    {
+      "actual": 204.0,
+      "predicted": 238.4
+    },
+    {
+      "actual": 363.0,
+      "predicted": 271.9
+    },
+    {
+      "actual": 181.0,
+      "predicted": 202.0
+    },
+    {
+      "actual": 219.0,
+      "predicted": 190.8
+    },
+    {
+      "actual": 199.0,
+      "predicted": 269.3
+    },
+    {
+      "actual": 345.0,
+      "predicted": 231.6
+    },
+    {
+      "actual": 294.0,
+      "predicted": 221.3
+    },
+    {
+      "actual": 180.0,
+      "predicted": 213.5
+    },
+    {
+      "actual": 165.0,
+      "predicted": 255.8
+    },
+    {
+      "actual": 152.0,
+      "predicted": 215.1
+    },
+    {
+      "actual": 223.0,
+      "predicted": 210.7
+    },
+    {
+      "actual": 302.0,
+      "predicted": 258.3
+    },
+    {
+      "actual": 218.0,
+      "predicted": 206.4
+    },
+    {
+      "actual": 129.0,
+      "predicted": 203.7
+    },
+    {
+      "actual": 365.0,
+      "predicted": 238.5
+    },
+    {
+      "actual": 135.0,
+      "predicted": 201.5
+    },
+    {
+      "actual": 241.0,
+      "predicted": 215.2
+    },
+    {
+      "actual": 255.0,
+      "predicted": 259.1
+    },
+    {
+      "actual": 262.0,
+      "predicted": 214.9
+    },
+    {
+      "actual": 232.0,
+      "predicted": 228.1
+    },
+    {
+      "actual": 232.0,
+      "predicted": 198.3
+    },
+    {
+      "actual": 228.0,
+      "predicted": 208.3
+    },
+    {
+      "actual": 262.0,
+      "predicted": 280.0
+    },
+    {
+      "actual": 153.0,
+      "predicted": 252.2
+    },
+    {
+      "actual": 183.0,
+      "predicted": 197.1
+    },
+    {
+      "actual": 187.0,
+      "predicted": 283.1
+    },
+    {
+      "actual": 264.0,
+      "predicted": 203.2
+    },
+    {
+      "actual": 166.0,
+      "predicted": 213.0
+    },
+    {
+      "actual": 145.0,
+      "predicted": 257.0
+    },
+    {
+      "actual": 140.0,
+      "predicted": 203.7
+    },
+    {
+      "actual": 279.0,
+      "predicted": 266.5
+    },
+    {
+      "actual": 207.0,
+      "predicted": 197.4
+    },
+    {
+      "actual": 174.0,
+      "predicted": 216.5
+    },
+    {
+      "actual": 245.0,
+      "predicted": 231.1
+    }
+  ],
+  "feature_importance_clf": [
+    {
+      "feature": "latitude",
+      "importance": 0.1291
+    },
+    {
+      "feature": "longitude",
+      "importance": 0.0944
+    },
+    {
+      "feature": "neighbourhood_cleansed_Mid-Coast",
+      "importance": 0.0892
+    },
+    {
+      "feature": "cal_min_nights_mean_90",
+      "importance": 0.0873
+    },
+    {
+      "feature": "amenities_count",
+      "importance": 0.0541
+    },
+    {
+      "feature": "avg_comment_len",
+      "importance": 0.0437
+    },
+    {
+      "feature": "price_per_guest",
+      "importance": 0.0425
+    },
+    {
+      "feature": "price_num",
+      "importance": 0.0413
+    },
+    {
+      "feature": "review_scores_rating",
+      "importance": 0.0347
+    },
+    {
+      "feature": "cal_min_nights_spread_90",
+      "importance": 0.0338
+    },
+    {
+      "feature": "host_tenure_months_total",
+      "importance": 0.0312
+    },
+    {
+      "feature": "stay_flexibility_ratio",
+      "importance": 0.0244
+    }
+  ],
+  "feature_importance_reg": [
+    {
+      "feature": "latitude",
+      "importance": 0.2348
+    },
+    {
+      "feature": "longitude",
+      "importance": 0.0781
+    },
+    {
+      "feature": "host_tenure_months_total",
+      "importance": 0.0555
+    },
+    {
+      "feature": "cal_min_nights_spread_90",
+      "importance": 0.0544
+    },
+    {
+      "feature": "amenities_count",
+      "importance": 0.0492
+    },
+    {
+      "feature": "avg_comment_len",
+      "importance": 0.0467
+    },
+    {
+      "feature": "review_scores_rating",
+      "importance": 0.0428
+    },
+    {
+      "feature": "review_scores_value",
+      "importance": 0.0407
+    },
+    {
+      "feature": "price_per_guest",
+      "importance": 0.0404
+    },
+    {
+      "feature": "price_num",
+      "importance": 0.0391
+    },
+    {
+      "feature": "cal_min_nights_mean_90",
+      "importance": 0.0385
+    },
+    {
+      "feature": "stay_flexibility_ratio",
+      "importance": 0.0325
+    }
+  ]
+}
