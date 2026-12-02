@@ -269,6 +269,23 @@ def _render_login() -> None:
                 st.error("Incorrect username or password.")
 
 
+def _render_signout() -> None:
+    """Sign-out button with a per-page key; a duplicate in the same run is skipped, not fatal."""
+    try:
+        from streamlit.runtime.scriptrunner import get_script_run_ctx
+        ctx = get_script_run_ctx()
+        page_id = getattr(ctx, "page_script_hash", "") or "main"
+    except Exception:
+        page_id = "main"
+    try:
+        if st.button("Sign out", use_container_width=True, key=f"signout_{page_id}"):
+            st.session_state.clear()
+            st.rerun()
+    except Exception as e:  # st.rerun uses a BaseException, so it is not caught here
+        if "Duplicate" not in type(e).__name__:
+            raise
+
+
 def require_auth() -> None:
     inject_css()
     if st.session_state.get("authenticated"):
@@ -278,9 +295,7 @@ def require_auth() -> None:
                 unsafe_allow_html=True,
             )
             st.caption(f"Signed in as **{st.session_state.get('user', 'host')}**")
-            if st.button("Sign out", use_container_width=True):
-                st.session_state.clear()
-                st.rerun()
+            _render_signout()
         return
     _render_login()
     st.stop()
