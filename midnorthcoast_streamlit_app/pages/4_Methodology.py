@@ -12,14 +12,33 @@ render_hero(
 metrics = load_metrics()
 
 
-def pick(*keys):
-    for k in keys:
-        if k in metrics:
-            return metrics[k]
-    return None
+def _flatten(d, path=()):
+    """Yield (path_tuple, number) for every numeric value, including nested dicts."""
+    if isinstance(d, dict):
+        for k, v in d.items():
+            yield from _flatten(v, path + (str(k),))
+    elif isinstance(d, (int, float)) and not isinstance(d, bool):
+        yield path, d
 
 
-r2, rmse, mae, n = pick("r2", "r2_score", "test_r2"), pick("rmse", "test_rmse"), pick("mae", "test_mae"), pick("n_samples", "train_rows")
+def _norm(text):
+    return "".join(ch for ch in text.lower() if ch.isalnum())
+
+
+def find_metric(endings):
+    """Find a metric by name anywhere in metrics.json (case-insensitive, nested allowed).
+    Prefers entries labelled test / holdout / validation."""
+    hits = [(p, v) for p, v in _flatten(metrics) if any(_norm(p[-1]).endswith(e) for e in endings)]
+    if not hits:
+        return None
+    pref = [h for h in hits if any(w in _norm("".join(h[0])) for w in ("test", "holdout", "valid"))]
+    return (pref or hits)[0][1]
+
+
+r2 = find_metric(("r2", "r2score", "rsquared"))
+rmse = find_metric(("rmse", "rootmeansquarederror"))
+mae = find_metric(("mae", "meanabsoluteerror"))
+n = find_metric(("nsamples", "trainrows", "nrows", "trainingrecords", "ntrain"))
 
 m = st.columns(4)
 with m[0]:
