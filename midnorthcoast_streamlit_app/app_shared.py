@@ -163,7 +163,7 @@ def load_metrics() -> dict:
 
 
 # ---------------------------------------------------------------- UI parts
-def render_hero(title: str, subtitle: str, eyebrow: str = "Mid North Coast · NSW, Australia") -> None:
+def render_hero(title: str, subtitle: str, eyebrow: str = "Mid North Coast · AUS, Australia") -> None:
     st.markdown(
         f"""<div class="hero"><div class="eyebrow">{eyebrow}</div>
         <h1>{title}</h1><p>{subtitle}</p></div>""",
