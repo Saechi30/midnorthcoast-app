@@ -248,7 +248,7 @@ def _login_background_css() -> str:
 def _render_login() -> None:
     st.markdown(f"<style>{_login_background_css()}</style>", unsafe_allow_html=True)
     st.markdown(
-        """<div class="login-title"><p>Mid North Coast · NSW</p>
+        """<div class="login-title"><p>Mid North Coast · AUS</p>
         <h1>Stay Smart. Price Right.</h1></div>""",
         unsafe_allow_html=True,
     )
